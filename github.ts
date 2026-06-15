@@ -35,7 +35,7 @@ async function isVaadinOrgMember(username: string) {
 }
 
 function isExcludedBot(username: string) {
-    return ['dependabot[bot]'].includes(username);
+    return username.includes('[bot]');
 }
 
 async function notifyEvent(githubEvent: string, data: any, eventData: any) {

@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
 # Adjust BUN_VERSION as desired
-ARG BUN_VERSION=1.0.7
+ARG BUN_VERSION=1.3.14
 FROM oven/bun:${BUN_VERSION} as base
 
 LABEL fly_launch_runtime="Bun"
@@ -21,7 +21,7 @@ RUN apt-get update -qq && \
     apt-get install -y build-essential pkg-config python-is-python3
 
 # Install node modules
-COPY --link bun.lockb package-lock.json package.json ./
+COPY --link bun.lockb package.json ./
 RUN bun install --ci
 
 # Copy application code
